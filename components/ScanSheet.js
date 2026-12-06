@@ -8,15 +8,20 @@ import { useStore } from '@/lib/store';
 import { addDays, todayISO } from '@/lib/date';
 import { guessEmoji, uid } from '@/lib/food';
 
-// Phone photos are huge; 1600px on the long side is plenty to read a receipt.
-async function downscale(file, max = 1600) {
-  const bitmap = await createImageBitmap(file);
+// Phone photos are huge; 2048px on the long side keeps receipt text readable at a sane upload size.
+async function downscale(file, max = 2048) {
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error("This browser can't open that photo format. Try a JPG or PNG, or take the photo from inside the app.");
+  }
   const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/jpeg', 0.85);
+  return canvas.toDataURL('image/jpeg', 0.9);
 }
 
 function blankRow() {

@@ -30,13 +30,13 @@ The **SCAN** button opens the add-food sheet. From there you can take a photo of
 
 ## How it works
 
-- **Mistral AI**: `app/api/scan` (photo to items, vision model) and `app/api/recipes` (stock to 9 recipes). The key stays on the server. Change the model with `MISTRAL_MODEL` (default `mistral-small-latest`).
+- **Mistral AI**: `app/api/scan` reads a photo and returns items, using Mistral Large 4 (`mistral-large-4-0`). If that model isn't available on your account, it falls back to `mistral-small-latest`. `app/api/recipes` turns your stock into 9 recipes using `mistral-small-latest`. The key stays on the server. To change models, set `MISTRAL_SCAN_MODEL` or `MISTRAL_MODEL`.
 - **Data**: saved in the browser's localStorage (`lib/store.js`). Each device has its own data, and signing out clears it.
 - **Reminders**: set in Settings → Notification (on/off, how many days before expiry, time of day). The app checks once a day after that time and sends a notification listing what's expiring.
 
 ## MVP limits
 
 - Reminders only fire while the app is open, or after it's reopened. Background push needs a server and is the natural next step.
-- Notifications need HTTPS or localhost. To test on a phone, deploy it (for example to Vercel, adding `MISTRAL_API_KEY` as an environment variable). On iPhone, first use Share → Add to Home Screen.
+- Notifications need HTTPS or localhost. To test on a phone, use the deployed Railway URL (with `MISTRAL_API_KEY` set in Railway Variables). On iPhone, first use Share → Add to Home Screen.
 - Sign-in is cosmetic. There are no accounts and no syncing between devices.
 - "Prescription" in Settings is a placeholder.

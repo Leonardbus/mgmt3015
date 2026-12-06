@@ -49,7 +49,7 @@ export async function POST(req) {
         { role: 'system', content: PROMPT },
         { role: 'user', content: `My food, most urgent first:\n${stock}\n\nDietary preferences: ${prefs}` },
       ],
-      { maxTokens: 6000 },
+      { models: [process.env.MISTRAL_MODEL || 'mistral-small-latest'], maxTokens: 6000 },
     );
 
     const recipes = (Array.isArray(data.recipes) ? data.recipes : [])
